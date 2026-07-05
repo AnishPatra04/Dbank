@@ -83,13 +83,25 @@ Then open the local frontend URL provided by the development server in your brow
 
 ## Screenshots
 
-(Add screenshots here)
+<img width="1896" height="1027" alt="image" src="https://github.com/user-attachments/assets/67c906e6-399b-4a62-bc20-65381cc75f86" />
+<img width="1913" height="1037" alt="image" src="https://github.com/user-attachments/assets/bc59960e-970e-438c-a365-990aff6e2787" />
+<img width="1908" height="1035" alt="image" src="https://github.com/user-attachments/assets/0c6155fb-25a3-4d05-8f8c-db3ce1469cf4" />
+<img width="1887" height="1017" alt="image" src="https://github.com/user-attachments/assets/bd5998bf-f5ca-4e17-b26a-3638a38109a1" />
+<img width="1897" height="1026" alt="image" src="https://github.com/user-attachments/assets/1850bb02-0a66-46a7-b468-a19b8703a10d" />
+
+
 
 ## Demo
 
 🎥 Demo Video
 
-(Add a GitHub video or YouTube link here)
+
+
+https://github.com/user-attachments/assets/8fd58f12-1704-41cc-bbe9-bed0cbf69d11
+
+
+
+
 
 ## Learning Objectives
 
