@@ -1,85 +1,110 @@
-# Check your Balance
+# DBank on the Internet Computer
 
-1. Find out your principal id:
+A polished decentralized banking prototype built on the Internet Computer Protocol (ICP). This project combines a Motoko smart contract with a lightweight frontend interface to demonstrate canister-backed state management, secure token transfers, and direct frontend-to-canister communication without a traditional backend server.
 
-```
-dfx identity get-principal
-```
+![Motoko](https://img.shields.io/badge/Motoko-5.0-blue)
+![ICP](https://img.shields.io/badge/Internet%20Computer-Protocol-29abe2)
+![DFX](https://img.shields.io/badge/DFX-SDK-ff6b6b)
+![React](https://img.shields.io/badge/React-17-61dafb)
 
-2. Save it somewhere.
+## Overview
 
-e.g. My principal id is: 2rxrt-nosxn-xposj-ftohh-tr4vp-wqj44-z65dv-vyp2i-mtfrn-stwml-cqe
+This repository showcases a simple decentralized banking experience where user balances and account-related logic are managed inside a Motoko canister. The frontend provides an accessible interface for interacting with the canister directly, making it a strong example of how decentralized applications can be built on ICP.
 
+## Tech Stack
 
-3. Format and store it in a command line variable:
-```
-OWNER_PUBLIC_KEY="principal \"$( \dfx identity get-principal )\""
-```
+- Motoko
+- Internet Computer Protocol (ICP)
+- DFX SDK
+- JavaScript
+- HTML
+- CSS
+- Node.js
+- Internet Identity
 
-4. Check that step 3 worked by printing it out:
-```
-echo $OWNER_PUBLIC_KEY
-```
+## Features
 
-5. Check the owner's balance:
-```
-dfx canister call token balanceOf "( $OWNER_PUBLIC_KEY )"
-```
+- Secure authentication flow through Internet Identity
+- Persistent balance management stored inside the Motoko canister
+- Faucet-style token claim flow for testing and demo purposes
+- Direct token transfers between principals
+- Local deployment and development workflow using DFX
+- Frontend interaction with blockchain-backed canister logic
 
-# Charge the Canister
+## Architecture
 
-
-1. Check canister ID:
-```
-dfx canister id token
-```
-
-2. Save canister ID into a command line variable:
-```
-CANISTER_PUBLIC_KEY="principal \"$( \dfx canister id token )\""
-```
-
-3. Check canister ID has been successfully saved:
-```
-echo $CANISTER_PUBLIC_KEY
-```
-
-4. Transfer half a billion tokens to the canister Principal ID:
-```
-dfx canister call token transfer "($CANISTER_PUBLIC_KEY, 500_000_000)"
+```text
+React Frontend (HTML/CSS/JavaScript)
+        ↓
+DFX-generated declarations
+        ↓
+Motoko smart contract
+        ↓
+Internet Computer canister
 ```
 
-# Deploy the Project to the Live IC Network
+This project does not rely on a traditional backend server such as Node.js or Express. Instead, the application logic and persistent state live inside the canister on the Internet Computer.
 
-1. Create and deploy canisters:
+## Project Structure
 
-```
-dfx deploy --network ic
+- src/token/main.mo — Motoko canister logic and public methods
+- src/token_assets/src — frontend UI and React components
+- src/declarations — generated declarations for interacting with the backend canister
+- dfx.json — canister configuration for local and network deployment
+- package.json — frontend dependencies and development scripts
+
+## Installation
+
+Make sure you have Node.js and the DFX SDK installed before getting started.
+
+1. Clone the repository.
+2. Install frontend dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the local Internet Computer replica:
+   ```bash
+   dfx start --background
+   ```
+4. Deploy the canisters locally:
+   ```bash
+   dfx deploy
+   ```
+
+## Running Locally
+
+Once the canisters are deployed, start the frontend development server:
+
+```bash
+npm start
 ```
 
-2. Check the live canister ID:
-```
-dfx canister --network ic id token
-```
+Then open the local frontend URL provided by the development server in your browser.
 
-3. Save the live canister ID to a command line variable:
-```
-LIVE_CANISTER_KEY="principal \"$( \dfx canister --network ic id token )\""
-```
+## Screenshots
 
-4. Check that it worked:
-```
-echo $LIVE_CANISTER_KEY
-```
+(Add screenshots here)
 
-5. Transfer some tokens to the live canister:
-```
-dfx canister --network ic call token transfer "($LIVE_CANISTER_KEY, 50_000_000)"
-```
+## Demo
 
-6. Get live canister front-end id:
-```
-dfx canister --network ic id token_assets
-```
-7. Copy the id from step 6 and add .raw.ic0.app to the end to form a URL.
-e.g. zdv65-7qaaa-aaaai-qibdq-cai.raw.ic0.app
+🎥 Demo Video
+
+(Add a GitHub video or YouTube link here)
+
+## Learning Objectives
+
+This project demonstrates:
+
+- Decentralized application development on ICP
+- Smart contract development using Motoko
+- Canister deployment and local development with DFX
+- Persistent blockchain-backed storage
+- Frontend-to-canister communication in a real web application
+
+## Future Improvements
+
+- Improved Internet Identity authentication experience
+- Transaction history and activity tracking
+- Better UI/UX and responsive design
+- Multi-user support and richer account management
+- Deployment to the ICP mainnet
