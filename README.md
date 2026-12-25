@@ -20,11 +20,9 @@ This repository showcases a simple decentralized banking experience where user b
 - HTML
 - CSS
 - Node.js
-- Internet Identity
 
 ## Features
 
-- Secure authentication flow through Internet Identity
 - Persistent balance management stored inside the Motoko canister
 - Faucet-style token claim flow for testing and demo purposes
 - Direct token transfers between principals
@@ -115,7 +113,7 @@ This project demonstrates:
 
 ## Future Improvements
 
-- Improved Internet Identity authentication experience
+- Add Internet Identity login (every visitor currently shares one anonymous identity)
 - Transaction history and activity tracking
 - Better UI/UX and responsive design
 - Multi-user support and richer account management
